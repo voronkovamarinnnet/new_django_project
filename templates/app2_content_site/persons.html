@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Участники — приложение 2{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h1>Участники (данные контрольной)</h1>
+    <form class="filters" method="get">
+      <label>Роль
+        <input list="roles-list" name="role" value="{{ role }}" />
+        <datalist id="roles-list">
+          {% for r in roles %}<option value="{{ r }}">{% endfor %}
+        </datalist>
+      </label>
+      <label>Город
+        <input list="cities-list" name="city" value="{{ city }}" />
+        <datalist id="cities-list">
+          {% for c in cities %}<option value="{{ c }}">{% endfor %}
+        </datalist>
+      </label>
+      <label>Поиск
+        <input type="text" name="q" value="{{ search }}" placeholder="ФИО или email" />
+      </label>
+      <label>Сортировка
+        <select name="sort">
+          <option value="full_name" {% if sort == "full_name" %}selected{% endif %}>ФИО А–Я</option>
+          <option value="-full_name" {% if sort == "-full_name" %}selected{% endif %}>ФИО Я–А</option>
+          <option value="email" {% if sort == "email" %}selected{% endif %}>email А–Я</option>
+          <option value="role" {% if sort == "role" %}selected{% endif %}>роль</option>
+          <option value="city" {% if sort == "city" %}selected{% endif %}>город</option>
+        </select>
+      </label>
+      <button type="submit">Применить</button>
+      <a class="btn secondary" href="{% url 'app2:persons' %}">Сбросить</a>
+    </form>
+
+    {% if not people %}
+      <p class="muted">Добавьте участников в <a href="/admin/app2_content_site/siteperson/">админке</a>.</p>
+    {% else %}
+      <table class="data">
+        <thead>
+          <tr><th>Фото</th><th>ФИО</th><th>Email</th><th>Телефон</th><th>Роль</th><th>Город</th></tr>
+        </thead>
+        <tbody>
+          {% for person in people %}
+            <tr>
+              <td>{% if person.photo %}<img src="{{ person.photo.url }}" alt="" />{% else %}—{% endif %}</td>
+              <td>{{ person.full_name }}</td>
+              <td>{{ person.email }}</td>
+              <td>{{ person.phone|default:"—" }}</td>
+              <td>{{ person.role|default:"—" }}</td>
+              <td>{{ person.city|default:"—" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Статистика отзывов — приложение 1{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h1>Агрегированная статистика по полю «оценка»</h1>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <span class="muted">Всего отзывов</span>
+        <strong>{{ stats.total|default:0 }}</strong>
+      </div>
+      <div class="stat-box">
+        <span class="muted">Средняя оценка</span>
+        <strong>{% if stats.avg_rating %}{{ stats.avg_rating|floatformat:2 }}{% else %}—{% endif %}</strong>
+      </div>
+      <div class="stat-box">
+        <span class="muted">Минимум</span>
+        <strong>{{ stats.min_rating|default:"—" }}</strong>
+      </div>
+      <div class="stat-box">
+        <span class="muted">Максимум</span>
+        <strong>{{ stats.max_rating|default:"—" }}</strong>
+      </div>
+    </div>
+
+    <h2>Распределение по оценкам</h2>
+    {% if not by_rating %}
+      <p class="muted">Нет данных для построения распределения.</p>
+    {% else %}
+      <table class="data">
+        <thead>
+          <tr><th>Оценка</th><th>Количество отзывов</th></tr>
+        </thead>
+        <tbody>
+          {% for row in by_rating %}
+            <tr>
+              <td>{{ row.rating }}/10</td>
+              <td>{{ row.count }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+    <p><a href="{% url 'app1:reviews' %}">← К отзывам</a></p>
+  </div>
+{% endblock %}

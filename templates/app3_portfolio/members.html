@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Участники — приложение 3{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h1>Участники команды</h1>
+    <form class="filters" method="get">
+      <label>Специализация
+        <input list="spec-list" name="specialty" value="{{ specialty }}" />
+        <datalist id="spec-list">
+          {% for s in specialties %}<option value="{{ s }}">{% endfor %}
+        </datalist>
+      </label>
+      <label>Активность
+        <select name="active">
+          <option value="" {% if active == "" %}selected{% endif %}>все</option>
+          <option value="1" {% if active == "1" %}selected{% endif %}>только активные</option>
+          <option value="0" {% if active == "0" %}selected{% endif %}>неактивные</option>
+        </select>
+      </label>
+      <label>Поиск
+        <input type="text" name="q" value="{{ search }}" />
+      </label>
+      <label>Сортировка
+        <select name="sort">
+          <option value="full_name" {% if sort == "full_name" %}selected{% endif %}>ФИО А–Я</option>
+          <option value="-full_name" {% if sort == "-full_name" %}selected{% endif %}>ФИО Я–А</option>
+          <option value="email" {% if sort == "email" %}selected{% endif %}>email</option>
+          <option value="specialty" {% if sort == "specialty" %}selected{% endif %}>специализация</option>
+        </select>
+      </label>
+      <button type="submit">Применить</button>
+      <a class="btn secondary" href="{% url 'app3:members' %}">Сбросить</a>
+    </form>
+
+    {% if not members %}
+      <p class="muted">Нет записей. Добавьте через админку.</p>
+    {% else %}
+      <table class="data">
+        <thead>
+          <tr><th>Фото</th><th>ФИО</th><th>Email</th><th>Телефон</th><th>Специализация</th><th>Активен</th></tr>
+        </thead>
+        <tbody>
+          {% for m in members %}
+            <tr>
+              <td>{% if m.photo %}<img src="{{ m.photo.url }}" alt="" />{% else %}—{% endif %}</td>
+              <td>{{ m.full_name }}</td>
+              <td>{{ m.email }}</td>
+              <td>{{ m.phone|default:"—" }}</td>
+              <td>{{ m.specialty|default:"—" }}</td>
+              <td>{% if m.is_active %}да{% else %}нет{% endif %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Отзывы — приложение 1{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h1>Отзывы об образовательной программе</h1>
+    <p><a class="btn" href="{% url 'app1:review_add' %}">Добавить отзыв</a>
+       <a class="btn secondary" href="{% url 'app1:review_stats' %}">Статистика</a></p>
+
+    <form class="filters" method="get">
+      <label>Мин. оценка
+        <input type="number" name="min_rating" min="1" max="10" value="{{ min_rating }}" />
+      </label>
+      <label>Макс. оценка
+        <input type="number" name="max_rating" min="1" max="10" value="{{ max_rating }}" />
+      </label>
+      <label>Поиск
+        <input type="text" name="q" value="{{ search }}" placeholder="ник или текст" />
+      </label>
+      <label>Сортировка
+        <select name="sort">
+          <option value="-created_at" {% if sort == "-created_at" %}selected{% endif %}>дата (новые)</option>
+          <option value="created_at" {% if sort == "created_at" %}selected{% endif %}>дата (старые)</option>
+          <option value="-rating" {% if sort == "-rating" %}selected{% endif %}>оценка (выше)</option>
+          <option value="rating" {% if sort == "rating" %}selected{% endif %}>оценка (ниже)</option>
+          <option value="author_nickname" {% if sort == "author_nickname" %}selected{% endif %}>ник А–Я</option>
+          <option value="-author_nickname" {% if sort == "-author_nickname" %}selected{% endif %}>ник Я–А</option>
+        </select>
+      </label>
+      <button type="submit">Применить</button>
+      <a class="btn secondary" href="{% url 'app1:reviews' %}">Сбросить</a>
+    </form>
+
+    {% if not reviews %}
+      <p class="muted">Отзывов нет. Отправьте первый через форму.</p>
+    {% else %}
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Ник</th>
+            <th>Оценка</th>
+            <th>Содержание</th>
+            <th>Дата</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for review in reviews %}
+            <tr>
+              <td>{{ review.author_nickname }}</td>
+              <td>{{ review.rating }}/10</td>
+              <td>{{ review.content|linebreaksbr }}</td>
+              <td>{{ review.created_at|date:"d.m.Y H:i" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </div>
+{% endblock %}

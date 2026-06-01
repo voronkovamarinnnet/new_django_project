@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Новый отзыв — приложение 1{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h1>Отзыв об образовательной программе</h1>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <p>
+        <button type="submit">Сохранить в базе</button>
+        <a class="btn secondary" href="{% url 'app1:reviews' %}">К списку отзывов</a>
+      </p>
+    </form>
+  </div>
+{% endblock %}

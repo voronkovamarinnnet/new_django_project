@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Публикации — приложение 3{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h1>Публикации</h1>
+    <form class="filters" method="get">
+      <label>Категория
+        <input list="cat-list" name="category" value="{{ category }}" />
+        <datalist id="cat-list">
+          {% for c in categories %}<option value="{{ c }}">{% endfor %}
+        </datalist>
+      </label>
+      <label>Поиск
+        <input type="text" name="q" value="{{ search }}" placeholder="название или текст" />
+      </label>
+      <label>Сортировка
+        <select name="sort">
+          <option value="-published_at" {% if sort == "-published_at" %}selected{% endif %}>дата (новые)</option>
+          <option value="published_at" {% if sort == "published_at" %}selected{% endif %}>дата (старые)</option>
+          <option value="title" {% if sort == "title" %}selected{% endif %}>название</option>
+          <option value="-views_count" {% if sort == "-views_count" %}selected{% endif %}>просмотры</option>
+          <option value="category" {% if sort == "category" %}selected{% endif %}>категория</option>
+        </select>
+      </label>
+      <button type="submit">Применить</button>
+      <a class="btn secondary" href="{% url 'app3:publications' %}">Сбросить</a>
+    </form>
+
+    {% if not publications %}
+      <p class="muted">Публикаций нет.</p>
+    {% else %}
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Название</th>
+            <th>Категория</th>
+            <th>Автор</th>
+            <th>Дата</th>
+            <th>Просмотры</th>
+            <th>Кратко</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for pub in publications %}
+            <tr>
+              <td>{{ pub.title }}</td>
+              <td>{{ pub.category|default:"—" }}</td>
+              <td>{{ pub.author|default:"—" }}</td>
+              <td>{{ pub.published_at|date:"d.m.Y"|default:"—" }}</td>
+              <td>{{ pub.views_count }}</td>
+              <td>{{ pub.summary|truncatewords:12 }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </div>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% with rm=request.resolver_match %}
+{% with ns=rm.namespace|default:"" name=rm.url_name|default:"" %}
+
+<aside class="sidebar-nav" aria-label="Главная навигация">
+  <nav>
+    <ul class="nav-root">
+      <li class="nav-block">
+        <a href="{% url 'home' %}"
+           class="nav-title{% if ns == '' and name == 'home' %} active{% endif %}">
+          Главная
+        </a>
+      </li>
+
+      <li class="nav-block{% if ns == 'app1' %} section-active{% endif %}">
+        <a href="{% url 'app1:index' %}"
+           class="nav-title{% if ns == 'app1' and name == 'index' %} active{% elif ns == 'app1' %} section-current{% endif %}">
+          Приложение 1
+        </a>
+        <ul class="nav-sub">
+          <li>
+            <a href="{% url 'app1:program' %}"
+               class="{% if ns == 'app1' and name == 'program' %}active{% endif %}">Программа</a>
+          </li>
+          <li>
+            <a href="{% url 'app1:about_me' %}"
+               class="{% if ns == 'app1' and name == 'about_me' %}active{% endif %}">Обо мне</a>
+          </li>
+          <li>
+            <a href="{% url 'app1:supervisors' %}"
+               class="{% if ns == 'app1' and name == 'supervisors' %}active{% endif %}">Руководство</a>
+          </li>
+          <li>
+            <a href="{% url 'app1:classmates' %}"
+               class="{% if ns == 'app1' and name == 'classmates' %}active{% endif %}">Сокурсники</a>
+          </li>
+          <li>
+            <a href="{% url 'app1:reviews' %}"
+               class="{% if ns == 'app1' and name == 'reviews' %}active{% endif %}">Отзывы</a>
+          </li>
+          <li>
+            <a href="{% url 'app1:review_add' %}"
+               class="{% if ns == 'app1' and name == 'review_add' %}active{% endif %}">Добавить отзыв</a>
+          </li>
+          <li>
+            <a href="{% url 'app1:review_stats' %}"
+               class="{% if ns == 'app1' and name == 'review_stats' %}active{% endif %}">Статистика отзывов</a>
+          </li>
+        </ul>
+      </li>
+
+      <li class="nav-block{% if ns == 'app2' %} section-active{% endif %}">
+        <a href="{% url 'app2:index' %}"
+           class="nav-title{% if ns == 'app2' and name == 'index' %} active{% elif ns == 'app2' %} section-current{% endif %}">
+          Приложение 2
+        </a>
+        <ul class="nav-sub">
+          <li>
+            <a href="{% url 'app2:persons' %}"
+               class="{% if ns == 'app2' and name == 'persons' %}active{% endif %}">Участники (фильтр)</a>
+          </li>
+          {% if ns == 'app2' and name == 'page' %}
+          <li>
+            <span class="nav-sub-hint active">Страница CMS</span>
+          </li>
+          {% endif %}
+        </ul>
+      </li>
+
+      <li class="nav-block{% if ns == 'app3' %} section-active{% endif %}">
+        <a href="{% url 'app3:index' %}"
+           class="nav-title{% if ns == 'app3' and name == 'index' %} active{% elif ns == 'app3' %} section-current{% endif %}">
+          Приложение 3
+        </a>
+        <ul class="nav-sub">
+          <li>
+            <a href="{% url 'app3:members' %}"
+               class="{% if ns == 'app3' and name == 'members' %}active{% endif %}">Участники</a>
+          </li>
+          <li>
+            <a href="{% url 'app3:publications' %}"
+               class="{% if ns == 'app3' and name == 'publications' %}active{% endif %}">Публикации</a>
+          </li>
+        </ul>
+      </li>
+
+      <li class="nav-block nav-block--footer">
+        <a href="/admin/"
+           class="nav-title{% if request.path|slice:':7' == '/admin/' %} active{% endif %}">
+          Админ-панель
+        </a>
+      </li>
+    </ul>
+  </nav>
+</aside>
+
+{% endwith %}
+{% endwith %}

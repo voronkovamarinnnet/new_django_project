@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Приложение 1 — образовательная программа{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h1>Приложение 1: я и моя образовательная программа</h1>
+    <p class="muted">Получение, обработка и представление данных из базы.</p>
+    {% if program %}
+      <p><strong>Программа:</strong> {{ program.title }}</p>
+      <p><a href="{% url 'app1:program' %}">Описание программы</a></p>
+    {% endif %}
+    <ul>
+      <li><a href="{% url 'app1:about_me' %}">Таблица «Обо мне»</a></li>
+      <li><a href="{% url 'app1:supervisors' %}">Таблица «Руководство»</a></li>
+      <li><a href="{% url 'app1:classmates' %}">Таблица «Сокурсники»</a></li>
+      <li><a href="{% url 'app1:reviews' %}">Отзывы (фильтр и сортировка)</a></li>
+      <li><a href="{% url 'app1:review_add' %}">Форма отзыва</a></li>
+      <li><a href="{% url 'app1:review_stats' %}">Статистика по оценкам</a></li>
+    </ul>
+  </div>
+{% endblock %}

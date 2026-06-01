@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Приложение 3 — сайт на моделях{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h1>Уникальный сайт: контент в таблицах БД</h1>
+    <p>Активных участников: <strong>{{ members_count }}</strong>, публикаций: <strong>{{ publications_count }}</strong>.</p>
+    <p>
+      <a class="btn" href="{% url 'app3:members' %}">Участники (таблица)</a>
+      <a class="btn secondary" href="{% url 'app3:publications' %}">Публикации (таблица)</a>
+    </p>
+    <h2>Последние публикации</h2>
+    {% if not latest %}
+      <p class="muted">Заполните модели в <a href="/admin/app3_portfolio/">админке</a> или через shell.</p>
+    {% else %}
+      <ul>
+        {% for pub in latest %}
+          <li><strong>{{ pub.title }}</strong> — {{ pub.summary|truncatewords:15 }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+{% endblock %}

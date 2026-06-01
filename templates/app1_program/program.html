@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Образовательная программа — приложение 1{% endblock %}
+
+{% block content %}
+  <div class="card">
+    {% if not program %}
+      <p class="muted">Данные программы не загружены. Выполните <code>python manage.py load_control1</code>.</p>
+    {% else %}
+      <h1>{{ program.title }}</h1>
+      <p>{{ program.description|linebreaks }}</p>
+    {% endif %}
+    <p><a href="{% url 'app1:index' %}">← К приложению 1</a></p>
+  </div>
+{% endblock %}
