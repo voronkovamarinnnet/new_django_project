@@ -51,20 +51,19 @@
       <li class="nav-block{% if ns == 'app2' %} section-active{% endif %}">
         <a href="{% url 'app2:index' %}"
            class="nav-title{% if ns == 'app2' and name == 'index' %} active{% elif ns == 'app2' %} section-current{% endif %}">
-          Приложение 2
+            Приложение 2
         </a>
         <ul class="nav-sub">
-          <li>
-            <a href="{% url 'app2:persons' %}"
-               class="{% if ns == 'app2' and name == 'persons' %}active{% endif %}">Участники (фильтр)</a>
-          </li>
-          {% if ns == 'app2' and name == 'page' %}
-          <li>
-            <span class="nav-sub-hint active">Страница CMS</span>
-          </li>
-          {% endif %}
+            <li>
+                <a href="{% url 'app2:index' %}"
+                   class="{% if ns == 'app2' and name == 'index' %}active{% endif %}">Страницы сайта</a>
+            </li>
+            <li>
+                <a href="{% url 'app2:exchange' %}"
+                   class="{% if ns == 'app2' and name == 'exchange' %}active{% endif %}">Каталог программ обмена</a>
+            </li>
         </ul>
-      </li>
+    </li>
 
       <li class="nav-block{% if ns == 'app3' %} section-active{% endif %}">
         <a href="{% url 'app3:index' %}"

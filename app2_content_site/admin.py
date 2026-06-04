@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import SitePage, SitePerson
+from .models import SitePage, SitePerson, ExchangeProgram
 
 
 @admin.register(SitePage)
@@ -23,3 +23,12 @@ class SitePersonAdmin(admin.ModelAdmin):
     list_filter = ("role", "city")
     search_fields = ("full_name", "email", "role", "city")
     ordering = ("full_name",)
+
+
+
+@admin.register(ExchangeProgram)
+class ExchangeProgramAdmin(admin.ModelAdmin):
+    list_display = ('country', 'university', 'semester', 'deadline', 'places', 'status', 'university_image')
+    list_filter = ('country', 'status', 'semester')
+    search_fields = ('country', 'university', 'city', 'description')
+    date_hierarchy = 'deadline'

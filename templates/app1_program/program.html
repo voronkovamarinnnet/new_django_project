@@ -3,13 +3,19 @@
 {% block title %}Образовательная программа — приложение 1{% endblock %}
 
 {% block content %}
-  <div class="card">
+<div class="card">
     {% if not program %}
-      <p class="muted">Данные программы не загружены. Выполните <code>python manage.py load_control1</code>.</p>
+        <p class="muted">Данные программы не загружены.</p>
     {% else %}
-      <h1>{{ program.title }}</h1>
-      <p>{{ program.description|linebreaks }}</p>
+        <h1>{{ program.title }}</h1>
+        <p>{{ program.description|linebreaks }}</p>
+        
+        <p style="margin-top: 1.5rem;">
+            <a href="https://spb.hse.ru/" target="_blank" class="btn" style="background: #2563eb; color: white; padding: 0.5rem 1rem; text-decoration: none; border-radius: 8px;">
+                Официальный сайт НИУ ВШЭ — Санкт-Петербург
+            </a>
+        </p>
     {% endif %}
-    <p><a href="{% url 'app1:index' %}">← К приложению 1</a></p>
-  </div>
+    <p style="margin-top: 1.5rem;"><a href="{% url 'app1:index' %}">К приложению 1</a></p>
+</div>
 {% endblock %}

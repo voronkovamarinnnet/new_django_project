@@ -41,3 +41,40 @@ class SitePerson(models.Model):
 
     def __str__(self):
         return self.full_name
+
+
+
+
+
+class ExchangeProgram(models.Model):
+    """Программа международного обмена (каталог)"""
+
+    STATUS_CHOICES = [
+        ('open', 'Открыт'),
+        ('closed', 'Закрыт'),
+        ('limited', 'Ограничено мест'),
+    ]
+
+    country = models.CharField("Страна", max_length=100)
+    university = models.CharField("Университет", max_length=200)
+    city = models.CharField("Город", max_length=100, blank=True)
+    semester = models.CharField("Семестр", max_length=50)
+    deadline = models.DateField("Дедлайн подачи")
+    places = models.PositiveIntegerField("Количество мест", default=1)
+    status = models.CharField("Статус", max_length=20, choices=STATUS_CHOICES, default='open')
+    description = models.TextField("Описание программы", blank=True)
+    university_image = models.ImageField(
+        "Фото университета", 
+        upload_to="app2/exchange_images/", 
+        blank=True, 
+        null=True
+    )
+    created_at = models.DateTimeField("Дата добавления", auto_now_add=True)
+
+    class Meta:
+        verbose_name = "Каталог программ обмена"
+        verbose_name_plural = "Каталог программ обмена"
+        ordering = ['-deadline']
+
+    def __str__(self):
+        return f"{self.country}: {self.university} ({self.semester})"

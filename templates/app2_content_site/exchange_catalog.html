@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Программы обмена — приложение 2{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>📚 Каталог программ международного обмена</h1>
+    <p class="muted">НИУ ВШЭ — Санкт-Петербург</p>
+
+    <!-- Форма фильтрации и сортировки -->
+    <form class="filters" method="get">
+        <label>Страна
+            <input list="countries-list" name="country" value="{{ country }}" placeholder="Любая">
+            <datalist id="countries-list">
+                {% for c in countries %}<option value="{{ c }}">{% endfor %}
+            </datalist>
+        </label>
+
+        <label>Статус
+            <select name="status">
+                <option value="">Все</option>
+                {% for value, label in status_choices %}
+                    <option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>Семестр
+            <input list="semesters-list" name="semester" value="{{ semester }}" placeholder="Например, Осень 2024">
+            <datalist id="semesters-list">
+                {% for s in semesters %}<option value="{{ s }}">{% endfor %}
+            </datalist>
+        </label>
+
+        <label>Поиск
+            <input type="text" name="q" value="{{ search }}" placeholder="Страна, университет, город...">
+        </label>
+
+        <label>Сортировка
+            <select name="sort">
+                <option value="-deadline" {% if sort == "-deadline" %}selected{% endif %}>Дедлайн (ближайшие)</option>
+                <option value="deadline" {% if sort == "deadline" %}selected{% endif %}>Дедлайн (дальние)</option>
+                <option value="country" {% if sort == "country" %}selected{% endif %}>Страна А–Я</option>
+                <option value="-country" {% if sort == "-country" %}selected{% endif %}>Страна Я–А</option>
+                <option value="university" {% if sort == "university" %}selected{% endif %}>Университет А–Я</option>
+                <option value="places" {% if sort == "places" %}selected{% endif %}>Мест (по возрастанию)</option>
+                <option value="-places" {% if sort == "-places" %}selected{% endif %}>Мест (по убыванию)</option>
+            </select>
+        </label>
+
+        <button type="submit">Применить</button>
+        <a class="btn secondary" href="{% url 'app2:exchange' %}">Сбросить</a>
+    </form>
+
+    <!-- Таблица с программами обмена -->
+    {% if not programs %}
+        <p class="muted">Программ обмена пока нет. Добавьте их в <a href="/admin/app2_content_site/exchangeprogram/">админ-панели</a>.</p>
+    {% else %}
+        <table class="data">
+            <thead>
+                <tr>
+                    <th>Фото</th>
+                    <th>Страна</th>
+                    <th>Университет</th>
+                    <th>Город</th>
+                    <th>Семестр</th>
+                    <th>Дедлайн</th>
+                    <th>Мест</th>
+                    <th>Статус</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for program in programs %}
+                <tr>
+                    <td>
+                        {% if program.university_image %}
+                            <img src="{{ program.university_image.url }}" alt="{{ program.university }}" style="max-height: 50px; max-width: 80px; object-fit: cover; border-radius: 6px;">
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                    <td><strong>{{ program.country }}</strong></td>
+                    <td>{{ program.university }}</td>
+                    <td>{{ program.city|default:"—" }}</td>
+                    <td>{{ program.semester }}</td>
+                    <td>{{ program.deadline|date:"d.m.Y" }}</td>
+                    <td>{{ program.places }}</td>
+                    <td>
+                        {% if program.status == 'open' %}
+                            <span style="color: green;">✓ Открыт</span>
+                        {% elif program.status == 'limited' %}
+                            <span style="color: orange;">⚠️ Ограничено</span>
+                        {% else %}
+                            <span style="color: red;">✗ Закрыт</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% if program.description %}
+                <tr class="description-row">
+                    <td colspan="8" style="background: #f9fafb; font-size: 0.9em;">
+                        📖 {{ program.description }}
+                    </td>
+                </tr>
+                {% endif %}
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+    <p style="margin-top: 1rem;">
+        <a href="{% url 'app2:index' %}">← Назад к страницам сайта</a>
+    </p>
+</div>
+{% endblock %}
